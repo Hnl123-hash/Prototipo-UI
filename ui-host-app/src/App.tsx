@@ -1,46 +1,32 @@
 import { useState } from 'react';
-import DynamicComponent from './components/DynamicComponent'; // Importe nosso novo wrapper!
+import DynamicComponent from './components/DynamicComponent';
 import './App.css';
 
 function App() {
-  const [productIdInput, setProductIdInput] = useState('25');
-  const [productIdToLoad, setProductIdToLoad] = useState<string | null>(null);
-
-  const handleLoadClick = () => {
-    // Apenas atualizamos o estado. O componente DynamicComponent fará o resto.
-    setProductIdToLoad(productIdInput);
-  };
+  const [shouldLoad, setShouldLoad] = useState(false);
 
   return (
     <div className="App">
       <header className="App-header">
-        <h1>Host de Componentes Dinâmicos</h1>
+        <h1>PokeDex</h1>
         <div className="controls">
-          <input
-            type="text"
-            value={productIdInput}
-            onChange={(e) => setProductIdInput(e.target.value)}
-            placeholder="Digite o ID do produto"
-          />
-          <button onClick={handleLoadClick}>
-            Carregar Componente
+          <button onClick={() => setShouldLoad(true)} disabled={shouldLoad}>
+            Carregar Lista de Pokémon
           </button>
         </div>
         
         <hr />
 
-        <h2>Componente Carregado do BFF:</h2>
+        <h2>Componentes Assistidos:</h2>
         
         {/*
-          É AQUI QUE A MÁGICA ACONTECE!
-          - A gente renderiza o DynamicComponent condicionalmente.
-          - Passamos o nome do componente e as props que ele precisa.
-          - Ele cuida de todo o resto!
+          Quando o botão é clicado, 'shouldLoad' vira true e o 
+          DynamicComponent é renderizado, iniciando o processo de carregamento.
         */}
-        {productIdToLoad && (
+        {shouldLoad && (
           <DynamicComponent
-            key={productIdToLoad} // Importante para o React recriar o componente quando o ID mudar
-            productId={productIdToLoad}
+            componentName="DynamicPokemonList" // Nome do novo componente
+            // Não precisamos mais de productId aqui
           />
         )}
       </header>
