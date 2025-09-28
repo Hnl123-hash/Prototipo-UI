@@ -15,7 +15,12 @@ const DynamicComponent: React.FC = () => {
 
     try {
       const apiUrl = `http://localhost:3001/api/componente-assistido/ProductCard`;
-      const response = await fetch(apiUrl, { method: "GET" });
+      const response = await fetch(apiUrl, {
+        method: "GET",
+        headers: {
+          "X-Client-Framework": "react",
+        },
+      });
 
       if (!response.ok)
         throw new Error(`Falha ao buscar o componente: ${response.statusText}`);
